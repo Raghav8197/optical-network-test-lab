@@ -1,0 +1,40 @@
+{
+  "valid_channels": [
+    {"channel_id": "CH-101", "wavelength_nm": 1550.12, "source_node": "NODE-A", "destination_node": "NODE-C"},
+    {"channel_id": "CH-102", "wavelength_nm": 1550.92, "source_node": "NODE-A", "destination_node": "NODE-C"},
+    {"channel_id": "CH-103", "wavelength_nm": 1551.72, "source_node": "NODE-A", "destination_node": "NODE-B"},
+    {"channel_id": "CH-104", "wavelength_nm": 1552.52, "source_node": "NODE-B", "destination_node": "NODE-C"}
+  ],
+  "invalid_wavelengths": [
+    1310.0,
+    1549.99,
+    1560.61,
+    1625.0
+  ],
+  "invalid_roadm_routes": [
+    {
+      "description": "Non-ROADM node NODE-A",
+      "endpoint": "/roadm/add",
+      "payload": {"channel_id": "CH-BAD-1", "wavelength_nm": 1550.12, "node_id": "NODE-A", "egress_link": "LINK-B-C"},
+      "expected_status": 400
+    },
+    {
+      "description": "Self-loopback pass-through",
+      "endpoint": "/roadm/pass-through",
+      "payload": {"channel_id": "CH-BAD-2", "wavelength_nm": 1550.12, "node_id": "NODE-B", "ingress_link": "LINK-A-B", "egress_link": "LINK-A-B"},
+      "expected_status": 400
+    },
+    {
+      "description": "Reverse direction pass-through",
+      "endpoint": "/roadm/pass-through",
+      "payload": {"channel_id": "CH-BAD-3", "wavelength_nm": 1550.12, "node_id": "NODE-B", "ingress_link": "LINK-B-C", "egress_link": "LINK-A-B"},
+      "expected_status": 400
+    },
+    {
+      "description": "Invalid drop link",
+      "endpoint": "/roadm/drop",
+      "payload": {"channel_id": "CH-BAD-4", "wavelength_nm": 1550.12, "node_id": "NODE-B", "ingress_link": "LINK-B-C"},
+      "expected_status": 400
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "simulator_info": {
+    "name": "Optical Network Test Automation Lab - DWDM and ROADM Simulation",
+    "version": "1.0.0",
+    "disclaimer": "Independent software simulation. All optical values, thresholds, and wavelengths are illustrative simulator assumptions and do not represent real vendor hardware or live optical measurements."
+  },
+  "security": {
+    "api_key": "optical-lab-dev-key",
+    "auth_enabled": true
+  },
+  "supported_wavelengths_nm": [
+    1550.12,
+    1550.92,
+    1551.72,
+    1552.52,
+    1553.33,
+    1554.13,
+    1554.94,
+    1555.75
+  ],
+  "thresholds": {
+    "input_power_min_dbm": -18.0,
+    "input_power_max_dbm": 0.0,
+    "output_power_min_dbm": -5.0,
+    "output_power_max_dbm": 5.0,
+    "osnr_min_db": 18.0,
+    "los_power_threshold_dbm": -35.0
+  },
+  "nominal_telemetry": {
+    "tx_output_power_dbm": 0.0,
+    "tx_input_power_dbm": -2.0,
+    "roadm_input_power_dbm": -10.0,
+    "roadm_output_power_dbm": 0.0,
+    "rx_input_power_dbm": -10.0,
+    "rx_output_power_dbm": -2.0,
+    "tx_osnr_db": 30.0,
+    "roadm_osnr_db": 26.0,
+    "rx_osnr_db": 22.0,
+    "los_floor_power_dbm": -50.0
+  },
+  "devices": [
+    {
+      "device_id": "NODE-A",
+      "name": "Node A - DWDM Transmitter",
+      "device_type": "DWDM_TX",
+      "role": "Optical Transmitter Terminal",
+      "location": "Simulated Site A"
+    },
+    {
+      "device_id": "NODE-B",
+      "name": "Node B - ROADM",
+      "device_type": "ROADM",
+      "role": "Reconfigurable Optical Add-Drop Multiplexer",
+      "location": "Simulated Site B"
+    },
+    {
+      "device_id": "NODE-C",
+      "name": "Node C - DWDM Receiver",
+      "device_type": "DWDM_RX",
+      "role": "Optical Receiver Terminal",
+      "location": "Simulated Site C"
+    }
+  ],
+  "links": [
+    {
+      "link_id": "LINK-A-B",
+      "source_device": "NODE-A",
+      "target_device": "NODE-B",
+      "span_length_km": 80.0,
+      "attenuation_db": 10.0
+    },
+    {
+      "link_id": "LINK-B-C",
+      "source_device": "NODE-B",
+      "target_device": "NODE-C",
+      "span_length_km": 80.0,
+      "attenuation_db": 10.0
+    }
+  ]
+}
